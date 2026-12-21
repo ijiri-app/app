@@ -40,7 +40,7 @@ export default function UploadPlate() {
       <View className="flex-1 gap-5 pt-2">
         <UploadHeader
           title="번호판 가리기"
-          onNext={() => router.push('/upload/tag')}
+          onNext={() => router.push('/upload/car')}
         />
         <View className="items-center gap-4">
           <PlateEditor

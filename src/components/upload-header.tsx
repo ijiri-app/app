@@ -10,7 +10,8 @@ export function UploadHeader({
   nextEnabled = true,
 }: {
   title: string;
-  onNext: () => void;
+  /** 없으면 오른쪽 "다음" 숨김 */
+  onNext?: () => void;
   nextEnabled?: boolean;
 }) {
   return (
@@ -19,9 +20,11 @@ export function UploadHeader({
         <BackButton />
         <Text className="font-sans-semibold text-2xl text-text1">{title}</Text>
       </View>
-      <Pressable onPress={onNext} disabled={!nextEnabled} hitSlop={8}>
-        <Text className={`font-sans-semibold text-[15px] ${nextEnabled ? 'text-accent' : 'text-muted'}`}>다음</Text>
-      </Pressable>
+      {onNext && (
+        <Pressable onPress={onNext} disabled={!nextEnabled} hitSlop={8}>
+          <Text className={`font-sans-semibold text-[15px] ${nextEnabled ? 'text-accent' : 'text-muted'}`}>다음</Text>
+        </Pressable>
+      )}
     </View>
   );
 }

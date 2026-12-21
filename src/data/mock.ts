@@ -88,3 +88,31 @@ export const SEARCH_RESULTS: SearchResult[] = [
   { kind: 'part', id: 'te37-sonic', title: 'TE37 SONIC', image: require('@/assets/mock/part-5.jpg') },
   { kind: 'part', id: 'te37-xt', title: 'TE37 XT', image: require('@/assets/mock/part-6.jpg') },
 ];
+
+export type Car = { id: string; brand: string; name: string };
+export const CAR_BRANDS = ['전체', '현대', '기아', 'BMW', '제네시스', '벤츠', '토요타'];
+export const CARS: Car[] = [
+  { id: 'avante-n', brand: '현대', name: '아반떼 N' },
+  { id: 'ioniq5-n', brand: '현대', name: '아이오닉 5 N' },
+  { id: 'k5', brand: '기아', name: 'K5' },
+  { id: 'genesis-coupe', brand: '현대', name: '제네시스 쿠페' },
+  { id: 'stinger', brand: '기아', name: '스팅어' },
+  { id: 'gr86', brand: '토요타', name: 'GR86' },
+  { id: 'm4', brand: 'BMW', name: 'M4' },
+  { id: 'm3', brand: 'BMW', name: 'M3' },
+];
+
+// 업로드 "부품 태그" 검색용
+export const PART_CATALOG: Part[] = [
+  { id: 'rays-te37', name: 'RAYS TE37', category: 'und' },
+  { id: 'storm-spring', name: 'STORM 다운스프링', category: 'und' },
+  { id: 'neotech-nf6p', name: 'Neotech NF 6P', category: 'und' },
+  { id: 'bbs-zr', name: 'BBS ZR', category: 'und' },
+  { id: 'jun-fitted', name: 'JUN-FITTED 에어서스', category: 'und' },
+  { id: 'work-wheel', name: 'Work 휠', category: 'und' },
+  { id: 'maintec-exhaust', name: 'MAINTEC 배기', category: 'pwr' },
+  { id: 'methanol', name: '메탄킷', category: 'pwr' },
+  { id: '24g-turbo', name: '24G 터보', category: 'pwr' },
+  { id: 'front-lip', name: '프론트 립', category: 'ext' },
+  { id: 'garcon', name: '가르송 방향제', category: 'int' },
+];

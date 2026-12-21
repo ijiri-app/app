@@ -12,7 +12,7 @@ type Props = TextInputProps & {
 };
 
 // Figma "Field / *" — 기본: surface2 + lineStrong 1px, 포커스: accentBody + accent 2px
-export function TextField({ label, right, password, helper, onFocus, onBlur, ...rest }: Props) {
+export function TextField({ label, right, password, helper, onFocus, onBlur, multiline, ...rest }: Props) {
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
 
@@ -20,12 +20,14 @@ export function TextField({ label, right, password, helper, onFocus, onBlur, ...
     <View className="w-full gap-2">
       {label && <Text className="font-sans text-[15px] text-text3">{label}</Text>}
       <View
-        className={`h-[52px] flex-row items-center gap-2 rounded-xl px-3.5 ${
+        className={`flex-row gap-2 rounded-xl px-3.5 ${multiline ? 'h-36 py-2.5' : 'h-[52px] items-center'} ${
           focused ? 'border-2 border-accent bg-accentBody' : 'border border-lineStrong bg-surface2'
         }`}>
         <TextInput
           keyboardAppearance="dark"
           {...rest}
+          multiline={multiline}
+          textAlignVertical={multiline ? 'top' : 'center'}
           secureTextEntry={password && !visible}
           placeholderTextColor="#969CA8"
           onFocus={(e) => {
