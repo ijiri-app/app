@@ -4,7 +4,8 @@ import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CropFrame } from '@/components/crop-frame';
-import { PhotoStrip, UploadHeader } from '@/components/upload-header';
+import { PhotoStrip } from '@/components/photo-strip';
+import { ScreenHeader } from '@/components/screen-header';
 import { INITIAL_CROP, useUpload } from '@/components/upload-store';
 
 // Figma "11 Upload 2 Crop"
@@ -18,7 +19,7 @@ export default function UploadCrop() {
   return (
     <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
       <View className="flex-1 gap-5 pt-2">
-        <UploadHeader title="이미지 자르기" onNext={() => router.push('/upload/plate')} />
+        <ScreenHeader title="이미지 자르기" onNext={() => router.push('/upload/plate')} />
         <View className="items-center gap-4">
           <CropFrame
             key={photo.id}
@@ -32,7 +33,7 @@ export default function UploadCrop() {
           <Text className="self-start px-5 font-sans text-[15px] text-text3">
             사진은 3:4로 올라가요. 끌거나 두 손가락으로 위치를 맞춰 주세요.
           </Text>
-          <PhotoStrip uris={photos.map((p) => p.uri)} index={index} onSelect={setIndex} />
+          <PhotoStrip photos={photos} index={index} onSelect={setIndex} />
         </View>
       </View>
       <View className="flex-row gap-3 px-5">

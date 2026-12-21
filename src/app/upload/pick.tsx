@@ -6,7 +6,7 @@ import { FlatList, Pressable, Text, useWindowDimensions, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Cta } from '@/components/cta';
-import { UploadHeader } from '@/components/upload-header';
+import { ScreenHeader } from '@/components/screen-header';
 import { INITIAL_CROP, useUpload } from '@/components/upload-store';
 
 const COLUMNS = 4;
@@ -52,7 +52,7 @@ export default function UploadPick() {
   return (
     <SafeAreaView className="flex-1 bg-bg" edges={['top']}>
       <View className="pt-2">
-        <UploadHeader title="새 게시물" onNext={next} nextEnabled={selected.length > 0} />
+        <ScreenHeader title="새 게시물" onNext={next} nextEnabled={selected.length > 0} />
       </View>
 
       {!granted ? (

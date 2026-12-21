@@ -7,7 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { CropImage } from '@/components/crop-image';
-import { PhotoStrip, UploadHeader } from '@/components/upload-header';
+import { PlateCover } from '@/components/edited-photo';
+import { Segmented } from '@/components/menu';
+import { PhotoStrip } from '@/components/photo-strip';
+import { ScreenHeader } from '@/components/screen-header';
 import { useUpload, type PlateMask, type UploadPhoto } from '@/components/upload-store';
 
 const BOX_W = 84;
@@ -16,7 +19,7 @@ const BOX_H = 40;
 // Figma "11 Upload 3 Plate"
 export default function UploadPlate() {
   const { width } = useWindowDimensions();
-  const { photos, update } = useUpload();
+  const { photos, setPhotos, update } = useUpload();
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState<'blur' | 'logo'>('blur');
   const photo = photos[index];
@@ -25,12 +28,19 @@ export default function UploadPlate() {
   const frameW = width - 40;
   const frameH = (frameW * 4) / 3;
   // TODO: 번호판 자동 인식. 지금은 기본 위치에 박스를 놓고 사용자가 옮김
-  const mask: PlateMask = photo.plate ?? {
+  const defaultMask = {
     mode,
     x: frameW / 2 - BOX_W / 2,
     y: frameH * 0.66,
     w: BOX_W,
     h: BOX_H,
+  };
+  const mask: PlateMask = photo.plate ?? defaultMask;
+
+  const next = () => {
+    // 손대지 않은 사진도 화면에 보인 기본 박스대로 가림
+    setPhotos(photos.map((p) => (p.plate === undefined ? { ...p, plate: defaultMask } : p)));
+    router.push('/upload/tag');
   };
 
   const setMask = (m: PlateMask) => update(photo.id, { plate: m });
@@ -38,9 +48,9 @@ export default function UploadPlate() {
   return (
     <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
       <View className="flex-1 gap-5 pt-2">
-        <UploadHeader
+        <ScreenHeader
           title="번호판 가리기"
-          onNext={() => router.push('/upload/car')}
+          onNext={next}
         />
         <View className="items-center gap-4">
           <PlateEditor
@@ -52,32 +62,25 @@ export default function UploadPlate() {
             onRatio={(ratio) => update(photo.id, { ratio })}
           />
           <Text className="self-start px-5 font-sans text-[15px] text-text3">
-            사진은 3:4로 올라가요. 끌거나 두 손가락으로 위치를 맞춰 주세요.
+            점선 상자를 끌어서 번호판 위에 놓아 주세요.
           </Text>
-          <PhotoStrip uris={photos.map((p) => p.uri)} index={index} onSelect={setIndex} />
+          <PhotoStrip photos={photos} index={index} onSelect={setIndex} />
         </View>
       </View>
 
       <View className="gap-2">
         <View className="px-5">
-          <View className="flex-row gap-2 rounded-xl bg-surface2 p-1">
-            {(['blur', 'logo'] as const).map((m) => {
-              const active = m === mode;
-              return (
-                <Pressable
-                  key={m}
-                  onPress={() => {
-                    setMode(m);
-                    if (mask) setMask({ ...mask, mode: m });
-                  }}
-                  className={`flex-1 items-center rounded-xl py-2.5 ${active ? 'bg-surface4' : ''}`}>
-                  <Text className={`font-sans-semibold text-[15px] ${active ? 'text-onAccent' : 'text-iconOff'}`}>
-                    {m === 'blur' ? '흐리게' : '로고 스티커'}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          <Segmented
+            items={[
+              { value: 'blur', label: '흐리게' },
+              { value: 'logo', label: '로고 스티커' },
+            ]}
+            value={mode}
+            onChange={(m) => {
+              setMode(m);
+              if (photo.plate !== null) setMask({ ...mask, mode: m });
+            }}
+          />
         </View>
         <View className="flex-row gap-3 px-5">
           <Pressable
@@ -148,15 +151,7 @@ function PlateEditor({
           <View
             style={{ position: 'absolute', left: mask.x, top: mask.y, width: mask.w, height: mask.h }}
             className="overflow-hidden rounded-lg">
-            {mask.mode === 'blur' ? (
-              <View style={{ position: 'absolute', left: -mask.x, top: -mask.y, width, height, transform: imageTransform }}>
-                <CropImage uri={photo.uri} ratio={photo.ratio} frameW={width} rotation={crop.rotation} blurRadius={12} />
-              </View>
-            ) : (
-              <View className="flex-1 items-center justify-center bg-accent">
-                <Text className="font-logo text-sm text-onAccent">IJIRI</Text>
-              </View>
-            )}
+            <PlateCover photo={photo} mask={mask} frameW={width} />
             <View pointerEvents="none" className="absolute inset-0 rounded-lg border-2 border-dashed border-accent" />
           </View>
         </GestureDetector>

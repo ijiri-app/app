@@ -1,6 +1,8 @@
 import { Redirect } from 'expo-router';
 
+import { useApp } from '@/components/app-store';
+
 export default function Index() {
-  // TODO: 관심 차종을 이미 골랐으면 /feed 로
-  return <Redirect href="/onboarding" />;
+  const { loggedIn } = useApp();
+  return <Redirect href={loggedIn ? '/feed' : '/onboarding'} />;
 }

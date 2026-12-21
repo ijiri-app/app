@@ -3,20 +3,31 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useApp } from '@/components/app-store';
 import { BackButton } from '@/components/back-button';
 import { Cta } from '@/components/cta';
 import { TextField } from '@/components/text-field';
+import { useSubmit } from '@/components/use-submit';
+import { login } from '@/lib/auth';
 
 // Figma "04 Email Login / *"
 export default function EmailLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const { startSession } = useApp();
+  const { busy, run } = useSubmit();
   const ready = email.trim().length > 0 && password.length > 0;
 
-  const submit = () => {
-    // TODO: 로그인 API
-    router.replace('/feed');
-  };
+  const submit = () => run(async () => {
+    const resume = await startSession(await login(email.trim(), password), 'email');
+    if (resume) {
+      // 로그인 시트에서 넘어온 경우: 보던 화면으로 돌아가 하던 일을 이어서
+      router.back();
+      resume();
+    } else {
+      router.replace('/feed');
+    }
+  });
 
   return (
     <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
@@ -49,7 +60,7 @@ export default function EmailLogin() {
         </ScrollView>
 
         <View className="items-center gap-6 px-5 pt-2">
-          <Cta label="로그인" enabled={ready} onPress={submit} />
+          <Cta label="로그인" enabled={ready && !busy} onPress={submit} />
           <Link href="/signup/email" asChild>
             <Pressable hitSlop={8}>
               <Text className="font-sans text-[15px] text-text2">회원가입</Text>

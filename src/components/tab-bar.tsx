@@ -5,6 +5,8 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useApp } from '@/components/app-store';
+
 const ICONS: Record<string, { source: number; w: number; h: number; label: string }> = {
   feed: { source: require('@/assets/icons/tab-grid.svg'), w: 20, h: 20, label: '피드' },
   search: { source: require('@/assets/icons/tab-search.svg'), w: 20, h: 20, label: '검색' },
@@ -18,6 +20,7 @@ const glass = isLiquidGlassAvailable();
 // Figma "Footer" (444:638): 떠 있는 64pt 캡슐, 활성 탭은 64×48 글래스 필
 export function TabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const { requireLogin } = useApp();
 
   return (
     <View
@@ -32,7 +35,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
           const onPress = () => {
             // 올리기 탭은 탭 화면 대신 업로드 모달을 띄움
             if (route.name === 'upload') {
-              router.push('/upload/pick');
+              requireLogin(() => router.push('/upload/pick'));
               return;
             }
             const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });

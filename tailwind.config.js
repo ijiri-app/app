@@ -30,6 +30,8 @@ module.exports = {
         muted: '#6B7180',
         accent: '#2D62FF',
         accentBody: '#202D46',
+        danger: '#C62F36',
+        dangerText: '#FF8A8F',
       },
     },
   },

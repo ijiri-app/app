@@ -1,9 +1,13 @@
 import { Image } from 'expo-image';
 import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 
+import { EditedPhoto } from '@/components/edited-photo';
+import type { UploadPhoto } from '@/components/upload-store';
 import type { FeedPost } from '@/data/mock';
+
+export type FeedItem = Omit<FeedPost, 'image'> & { image: number | string | UploadPhoto };
 
 // Figma "Feed Card": 이미지 + 캡션 한 줄 (왼쪽 제목, 오른쪽 메타)
 export function GridCard({
@@ -14,15 +18,22 @@ export function GridCard({
   meta,
 }: {
   href: Href;
-  image: number;
+  image: number | string | UploadPhoto;
   imageHeight?: number;
   title?: string;
   meta?: ReactNode;
 }) {
+  const { width } = useWindowDimensions();
   return (
     <Link href={href} asChild>
       <Pressable className="gap-1 active:opacity-80">
-        <Image source={image} contentFit="cover" style={{ width: '100%', height: imageHeight, borderRadius: 8 }} />
+        {typeof image !== 'object' ? (
+          <Image source={image} contentFit="cover" style={{ width: '100%', height: imageHeight, borderRadius: 8 }} />
+        ) : (
+          <View className="items-center justify-center overflow-hidden rounded-lg" style={{ height: imageHeight }}>
+            <EditedPhoto photo={image} width={Math.floor((width - 52) / 2)} />
+          </View>
+        )}
         {title && (
           <View className="flex-row items-center justify-between gap-2">
             <Text className="flex-shrink font-sans text-[13px] text-textBody" numberOfLines={1}>
@@ -36,7 +47,7 @@ export function GridCard({
   );
 }
 
-export function FeedCard({ post }: { post: FeedPost }) {
+export function FeedCard({ post }: { post: FeedItem }) {
   return (
     <GridCard
       href={{ pathname: '/posts/[id]', params: { id: post.id } }}

@@ -1,11 +1,14 @@
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { useApp } from '@/components/app-store';
 import { PasswordRules, StepHeading, StepScreen, passwordChecks } from '@/components/auth-step';
 import { Cta } from '@/components/cta';
 import { TextField } from '@/components/text-field';
+import { useSubmit } from '@/components/use-submit';
+import { flow, signup } from '@/lib/auth';
 
 const TERMS = [
   { key: 'age', label: '[필수] 만 14세 이상이에요', viewable: false },
@@ -17,6 +20,9 @@ type TermKey = (typeof TERMS)[number]['key'];
 
 // Figma "05 Signup 3 Profile / *"
 export default function SignupProfile() {
+  const { startSession } = useApp();
+  const { email = '' } = useLocalSearchParams<{ email?: string }>();
+  const { busy, run } = useSubmit();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [nickname, setNickname] = useState('');
@@ -67,9 +73,16 @@ export default function SignupProfile() {
           </View>
           <Cta
             label="확인"
-            enabled={ready}
-            // TODO: 회원가입 API
-            onPress={() => router.replace('/signup/done')}
+            enabled={ready && !busy}
+            onPress={() =>
+              run(async () => {
+                const verificationToken = flow.verificationToken ?? '';
+                const auth = await signup({ email, password, nickname: nick, verificationToken });
+                flow.verificationToken = undefined;
+                await startSession({ ...auth, isNewMember: true }, 'email');
+                router.replace('/signup/done');
+              })
+            }
           />
         </>
       }>

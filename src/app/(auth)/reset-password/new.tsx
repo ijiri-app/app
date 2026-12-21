@@ -1,13 +1,18 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { PasswordRules, StepHeading, StepScreen, passwordChecks } from '@/components/auth-step';
 import { Cta } from '@/components/cta';
 import { TextField } from '@/components/text-field';
+import { useSubmit } from '@/components/use-submit';
+import { ApiError } from '@/lib/api';
+import { flow, resetPassword } from '@/lib/auth';
 
 // Figma "06 Password Reset 3 New Password / *"
 export default function ResetPasswordNew() {
+  const { email = '' } = useLocalSearchParams<{ email?: string }>();
+  const { busy, run } = useSubmit();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const c = passwordChecks(password);
@@ -19,9 +24,20 @@ export default function ResetPasswordNew() {
       bottom={
         <Cta
           label="확인"
-          enabled={ready}
-          // TODO: 비밀번호 변경 API
-          onPress={() => router.replace('/reset-password/done')}
+          enabled={ready && !busy}
+          onPress={() =>
+            run(async () => {
+              try {
+                await resetPassword(email, flow.resetCode ?? '', password);
+              } catch (e) {
+                // 코드가 틀렸으면 코드 화면으로
+                if (e instanceof ApiError && e.code === 'INVALID_VERIFICATION_CODE') router.back();
+                throw e;
+              }
+              flow.resetCode = undefined;
+              router.replace('/reset-password/done');
+            })
+          }
         />
       }>
       <StepHeading title="새 비밀번호를 정해주세요" />

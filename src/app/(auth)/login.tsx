@@ -1,17 +1,30 @@
 import { Image } from 'expo-image';
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useApp } from '@/components/app-store';
 import { LandingGlow } from '@/components/landing-glow';
+import { toast } from '@/components/toast';
 
 type Method = 'kakao' | 'google' | 'email';
 
 // Figma "03 Login / Default" · "03 Login / Last Used"
 export default function Login() {
-  // TODO: 마지막 로그인 방법을 저장소에서 읽어오기
-  const { last } = useLocalSearchParams<{ last?: Method }>();
+  const params = useLocalSearchParams<{ last?: Method }>();
+  const { lastLogin, signIn } = useApp();
+  const last = params.last ?? lastLogin;
+
+  // TODO: 카카오/Google SDK 연동 후 POST /auth/login. 개발 중에는 서버 없이 로그인된 것으로만 처리
+  const login = (method: Method) => {
+    if (!__DEV__) {
+      toast.info('소셜 로그인은 준비 중이에요');
+      return;
+    }
+    signIn(method);
+    router.replace('/feed');
+  };
 
   return (
     <View className="flex-1 bg-bg">
@@ -30,6 +43,7 @@ export default function Login() {
         <View className="mt-14 items-center gap-6">
           <View className="w-full gap-3">
             <LoginButton
+              onPress={() => login('kakao')}
               lastUsed={last === 'kakao'}
               className="bg-[#FEE500]"
               icon={<Image source={require('@/assets/icons/kakao.svg')} style={{ width: 20, height: 20 }} />}
@@ -37,6 +51,7 @@ export default function Login() {
               labelClassName="text-black"
             />
             <LoginButton
+              onPress={() => login('google')}
               lastUsed={last === 'google'}
               className="bg-[#F2F2F2]"
               icon={<Image source={require('@/assets/icons/google.svg')} style={{ width: 20, height: 20 }} />}

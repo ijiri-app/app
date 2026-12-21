@@ -5,12 +5,15 @@ import { Text } from 'react-native';
 import { StepHeading, StepScreen } from '@/components/auth-step';
 import { Cta } from '@/components/cta';
 import { TextField } from '@/components/text-field';
+import { useSubmit } from '@/components/use-submit';
+import { sendResetCode } from '@/lib/auth';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Figma "06 Password Reset 1 Email / *"
 export default function ResetPasswordRequest() {
   const [email, setEmail] = useState('');
+  const { busy, run } = useSubmit();
   const ready = EMAIL_RE.test(email.trim());
 
   return (
@@ -19,10 +22,12 @@ export default function ResetPasswordRequest() {
       bottom={
         <Cta
           label="인증코드 받기"
-          enabled={ready}
-          // TODO: 인증코드 발송 API
+          enabled={ready && !busy}
           onPress={() =>
-            router.push({ pathname: '/reset-password/verify', params: { email: email.trim() } })
+            run(async () => {
+              await sendResetCode(email.trim());
+              router.push({ pathname: '/reset-password/verify', params: { email: email.trim() } });
+            })
           }
         />
       }>
