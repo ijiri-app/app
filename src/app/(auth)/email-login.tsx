@@ -19,8 +19,8 @@ export default function EmailLogin() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
+      <KeyboardAvoidingView keyboardVerticalOffset={12} className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View className="px-5 pt-2">
           <BackButton />
         </View>
@@ -48,7 +48,7 @@ export default function EmailLogin() {
           </Link>
         </ScrollView>
 
-        <View className="items-center gap-6 px-5 pb-10 pt-2">
+        <View className="items-center gap-6 px-5 pt-2">
           <Cta label="로그인" enabled={ready} onPress={submit} />
           <Link href="/signup/email" asChild>
             <Pressable hitSlop={8}>

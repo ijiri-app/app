@@ -15,7 +15,7 @@ const GLOWS = [
   { cx: 379.38, cy: 184.64, w: 278.45, h: 435.983, rot: 31.89, color: '#1943FC' },
   { cx: 91.83, cy: 141.6, w: 242.922, h: 393.174, rot: -28.64, color: '#3969FA' },
   { cx: 270.77, cy: 43.49, w: 225.926, h: 244.625, rot: -28.64, color: '#002EB7' },
-  { cx: 188.52, cy: 177.61, w: 57.938, h: 509.526, rot: 132.83, color: '#FFFFFF' },
+  { cx: 188.52, cy: 177.61, w: 80, h: 509.526, rot: 132.83, color: '#FFFFFF' },
   { cx: 372.63, cy: 26.93, w: 87.909, h: 105.019, rot: 132.83, color: '#FFFFFF' },
 ];
 
@@ -56,8 +56,8 @@ export function LandingGlow({ variant = 'landing' }: { variant?: 'landing' | 'lo
             </Oval>
           </Group>
         ))}
-        {/* 노이즈 그레인: fractalNoise(0.5, 3 octaves) → luminanceToAlpha → 0.51 임계값, 글로우 영역에만 25% 검정 */}
-        <Group layer={<Paint opacity={0.25} />}>
+        {/* 노이즈 그레인: fractalNoise(0.5, 3 octaves) → luminanceToAlpha → 0.51 임계값, 글로우 영역에만 검정. 3x 화면에선 원본 수치(0.5, 25%)가 더 굵고 어둡게 보여 Figma 렌더에 맞춰 보정 */}
+        <Group layer={<Paint opacity={0.12} />}>
           {glows.map((g, i) => (
             <Group
               key={i}
@@ -72,7 +72,7 @@ export function LandingGlow({ variant = 'landing' }: { variant?: 'landing' | 'lo
             </Group>
           ))}
           <Rect x={0} y={0} width={FRAME_WIDTH} height={HEIGHT} blendMode="dstIn">
-            <FractalNoise freqX={0.5} freqY={0.5} octaves={3} seed={7213} />
+            <FractalNoise freqX={0.8} freqY={0.8} octaves={3} seed={7213} />
             <ColorMatrix matrix={GRAIN_MATRIX} />
           </Rect>
         </Group>
@@ -85,7 +85,7 @@ export function LandingGlow({ variant = 'landing' }: { variant?: 'landing' | 'lo
 export function ButtonGlow({ width }: { width: number }) {
   return (
     <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Oval x={width / 2 - 100} y={52 - 24} width={200} height={48} color="#C5FFF1">
+      <Oval x={width / 2 - 100} y={52 - 24} width={200} height={48} color="#C5FFF1" opacity={0.7}>
         <Blur blur={30} />
       </Oval>
     </Canvas>

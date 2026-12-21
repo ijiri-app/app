@@ -1,11 +1,12 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { scheduleOnRN } from 'react-native-worklets';
+import { useSharedValue } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
+import { CropImage } from '@/components/crop-image';
 import { PhotoStrip, UploadHeader } from '@/components/upload-header';
 import { useUpload, type PlateMask, type UploadPhoto } from '@/components/upload-store';
 
@@ -35,14 +36,21 @@ export default function UploadPlate() {
   const setMask = (m: PlateMask) => update(photo.id, { plate: m });
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
+    <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
       <View className="flex-1 gap-5 pt-2">
         <UploadHeader
           title="번호판 가리기"
           onNext={() => router.push('/upload/tag')}
         />
         <View className="items-center gap-4">
-          <PlateEditor photo={photo} width={frameW} mask={photo.plate === null ? null : mask} onChange={setMask} />
+          <PlateEditor
+            key={photo.id}
+            photo={photo}
+            width={frameW}
+            mask={photo.plate === null ? null : mask}
+            onChange={setMask}
+            onRatio={(ratio) => update(photo.id, { ratio })}
+          />
           <Text className="self-start px-5 font-sans text-[15px] text-text3">
             사진은 3:4로 올라가요. 끌거나 두 손가락으로 위치를 맞춰 주세요.
           </Text>
@@ -50,7 +58,7 @@ export default function UploadPlate() {
         </View>
       </View>
 
-      <View className="gap-2 pb-6">
+      <View className="gap-2">
         <View className="px-5">
           <View className="flex-row gap-2 rounded-xl bg-surface2 p-1">
             {(['blur', 'logo'] as const).map((m) => {
@@ -93,11 +101,13 @@ function PlateEditor({
   width,
   mask,
   onChange,
+  onRatio,
 }: {
   photo: UploadPhoto;
   width: number;
   mask: PlateMask;
   onChange: (m: PlateMask) => void;
+  onRatio: (ratio: number) => void;
 }) {
   const height = (width * 4) / 3;
   const { crop } = photo;
@@ -105,42 +115,49 @@ function PlateEditor({
     { translateX: crop.x },
     { translateY: crop.y },
     { scale: crop.scale },
-    { rotate: `${crop.rotation}deg` },
   ];
 
-  const move = (dx: number, dy: number) => {
+  const startX = useSharedValue(0);
+  const startY = useSharedValue(0);
+
+  const moveTo = (x: number, y: number) => {
     if (!mask) return;
     onChange({
       ...mask,
-      x: Math.max(0, Math.min(width - mask.w, mask.x + dx)),
-      y: Math.max(0, Math.min(height - mask.h, mask.y + dy)),
+      x: Math.max(0, Math.min(width - mask.w, x)),
+      y: Math.max(0, Math.min(height - mask.h, y)),
     });
   };
 
   const pan = Gesture.Pan()
-    .onEnd((e) => {
-      scheduleOnRN(move, e.translationX, e.translationY);
+    .onStart(() => {
+      startX.set(mask?.x ?? 0);
+      startY.set(mask?.y ?? 0);
+    })
+    .onUpdate((e) => {
+      scheduleOnRN(moveTo, startX.get() + e.translationX, startY.get() + e.translationY);
     });
 
   return (
     <View style={{ width, height }} className="overflow-hidden rounded-lg bg-surface2">
       <View style={{ width, height, transform: imageTransform }}>
-        <Image source={{ uri: photo.uri }} contentFit="cover" style={{ width, height }} />
+        <CropImage uri={photo.uri} ratio={photo.ratio} frameW={width} rotation={crop.rotation} onRatio={onRatio} />
       </View>
       {mask && (
         <GestureDetector gesture={pan}>
           <View
             style={{ position: 'absolute', left: mask.x, top: mask.y, width: mask.w, height: mask.h }}
-            className="overflow-hidden rounded-lg border-2 border-dashed border-accent">
+            className="overflow-hidden rounded-lg">
             {mask.mode === 'blur' ? (
               <View style={{ position: 'absolute', left: -mask.x, top: -mask.y, width, height, transform: imageTransform }}>
-                <Image source={{ uri: photo.uri }} contentFit="cover" blurRadius={12} style={{ width, height }} />
+                <CropImage uri={photo.uri} ratio={photo.ratio} frameW={width} rotation={crop.rotation} blurRadius={12} />
               </View>
             ) : (
               <View className="flex-1 items-center justify-center bg-accent">
                 <Text className="font-logo text-sm text-onAccent">IJIRI</Text>
               </View>
             )}
+            <View pointerEvents="none" className="absolute inset-0 rounded-lg border-2 border-dashed border-accent" />
           </View>
         </GestureDetector>
       )}

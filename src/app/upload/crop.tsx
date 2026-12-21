@@ -16,13 +16,15 @@ export default function UploadCrop() {
   if (!photo) return null;
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
+    <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
       <View className="flex-1 gap-5 pt-2">
         <UploadHeader title="이미지 자르기" onNext={() => router.push('/upload/plate')} />
         <View className="items-center gap-4">
           <CropFrame
             key={photo.id}
             uri={photo.uri}
+            ratio={photo.ratio}
+            onRatio={(ratio) => update(photo.id, { ratio })}
             width={width - 40}
             crop={photo.crop}
             onChange={(crop) => update(photo.id, { crop })}
@@ -33,9 +35,9 @@ export default function UploadCrop() {
           <PhotoStrip uris={photos.map((p) => p.uri)} index={index} onSelect={setIndex} />
         </View>
       </View>
-      <View className="flex-row gap-3 px-5 pb-6">
+      <View className="flex-row gap-3 px-5">
         <Pressable
-          onPress={() => update(photo.id, { crop: { ...photo.crop, rotation: (photo.crop.rotation + 90) % 360 } })}
+          onPress={() => update(photo.id, { crop: { ...INITIAL_CROP, rotation: (photo.crop.rotation + 90) % 360 } })}
           className="flex-1 items-center rounded-xl bg-surface2 py-2.5 active:opacity-80">
           <Text className="font-sans-semibold text-[15px] text-onAccent">90º 돌리기</Text>
         </Pressable>

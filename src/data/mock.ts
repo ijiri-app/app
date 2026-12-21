@@ -10,14 +10,14 @@ export type FeedPost = {
 };
 
 const BASE: Omit<FeedPost, 'id'>[] = [
-  { year: 2023, car: '아반떼 N', partCount: 5, image: require('@/assets/mock/feed-1.jpg'), imageHeight: 176 },
-  { year: 2017, car: 'M4', partCount: 7, image: require('@/assets/mock/feed-2.jpg'), imageHeight: 176 },
-  { year: 2008, car: 'M3', partCount: 14, image: require('@/assets/mock/feed-3.jpg'), imageHeight: 176 },
+  { year: 2023, car: '아반떼 N', partCount: 5, image: require('@/assets/mock/feed-1.jpg'), imageHeight: 181 },
+  { year: 2017, car: 'M4', partCount: 7, image: require('@/assets/mock/feed-2.jpg'), imageHeight: 181 },
+  { year: 2008, car: 'M3', partCount: 14, image: require('@/assets/mock/feed-3.jpg'), imageHeight: 181 },
   { year: 2021, car: '쏘나타', partCount: 32, image: require('@/assets/mock/feed-4.jpg'), imageHeight: 181 },
-  { year: 2013, car: '에쿠스', partCount: 19, image: require('@/assets/mock/feed-5.jpg'), imageHeight: 176 },
-  { year: 2011, car: '제네시스 쿠페', partCount: 9, image: require('@/assets/mock/feed-6.jpg'), imageHeight: 176 },
-  { year: 2021, car: '아반떼 N', partCount: 3, image: require('@/assets/mock/feed-7.jpg'), imageHeight: 176 },
-  { year: 2013, car: '제네시스 쿠페', partCount: 23, image: require('@/assets/mock/feed-8.jpg'), imageHeight: 176 },
+  { year: 2013, car: '에쿠스', partCount: 19, image: require('@/assets/mock/feed-5.jpg'), imageHeight: 181 },
+  { year: 2011, car: '제네시스 쿠페', partCount: 9, image: require('@/assets/mock/feed-6.jpg'), imageHeight: 181 },
+  { year: 2021, car: '아반떼 N', partCount: 3, image: require('@/assets/mock/feed-7.jpg'), imageHeight: 181 },
+  { year: 2013, car: '제네시스 쿠페', partCount: 23, image: require('@/assets/mock/feed-8.jpg'), imageHeight: 181 },
 ];
 
 export const FEED_POSTS: FeedPost[] = Array.from({ length: 24 }, (_, i) => ({

@@ -5,6 +5,7 @@ import { FugazOne_400Regular } from '@expo-google-fonts/fugaz-one/400Regular';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -27,11 +28,13 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#111418' }}>
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="(auth)" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="upload" options={{ presentation: 'modal' }} />
-    </Stack>
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* 피드 진입 후 스와이프로 온보딩/로그인에 돌아가지 않게 */}
+        <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="upload" options={{ animation: 'slide_from_bottom' }} />
+      </Stack>
     </GestureHandlerRootView>
   );
 }

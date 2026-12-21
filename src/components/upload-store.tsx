@@ -3,8 +3,8 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 export type CropState = { scale: number; x: number; y: number; rotation: number };
 export type PlateMask = { mode: 'blur' | 'logo'; x: number; y: number; w: number; h: number } | null;
 
-/** plate: undefined = 아직 안 건드림(기본 박스), null = 번호판 없음 */
-export type UploadPhoto = { id: string; uri: string; crop: CropState; plate?: PlateMask };
+/** ratio: 원본 가로/세로 (사진이 로드되면 채워짐), plate: undefined = 아직 안 건드림(기본 박스), null = 번호판 없음 */
+export type UploadPhoto = { id: string; uri: string; crop: CropState; ratio?: number; plate?: PlateMask };
 
 export const INITIAL_CROP: CropState = { scale: 1, x: 0, y: 0, rotation: 0 };
 

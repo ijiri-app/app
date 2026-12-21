@@ -23,7 +23,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
     <View
       pointerEvents="box-none"
       className="absolute bottom-0 left-0 right-0 px-5"
-      style={{ paddingBottom: Math.max(insets.bottom, 16) }}>
+      style={{ paddingBottom: Math.max(insets.bottom, 40) }}>
       <Container>
         {state.routes.map((route, index) => {
           const icon = ICONS[route.name];

@@ -24,9 +24,9 @@ export function StepScreen({
   bottom: ReactNode;
 }) {
   return (
-    <SafeAreaView className="flex-1 bg-bg">
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View className="h-8 justify-center px-5 pt-2">
+    <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
+      <KeyboardAvoidingView keyboardVerticalOffset={12} className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <View className="h-10 px-5 pt-2">
           <BackButton />
           <View className="absolute left-0 right-0 top-[22px] flex-row justify-center gap-1" pointerEvents="none">
             {[1, 2, 3].map((i) => (
@@ -40,7 +40,7 @@ export function StepScreen({
           keyboardShouldPersistTaps="handled">
           {children}
         </ScrollView>
-        <View className="gap-4 px-5 pb-10 pt-2">{bottom}</View>
+        <View className="gap-4 px-5 pt-2">{bottom}</View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -101,6 +101,7 @@ export function CodeField({
         </Pressable>
         <TextInput
           ref={inputRef}
+          keyboardAppearance="dark"
           value={value}
           onChangeText={(t) => onChange(t.replace(/\D/g, '').slice(0, 6))}
           keyboardType="number-pad"
@@ -144,7 +145,7 @@ export function PasswordRules({ password }: { password: string }) {
   return (
     <View className="flex-row gap-3">
       {rules.map(([ok, label]) => (
-        <Text key={label} className={`font-sans text-[15px] ${ok ? 'text-accent' : 'text-text3'}`}>
+        <Text key={label} className={`font-sans text-[15px] ${ok ? 'text-accent' : 'text-muted'}`}>
           ✓ {label}
         </Text>
       ))}
@@ -163,7 +164,7 @@ export function DoneScreen({
   bottom: ReactNode;
 }) {
   return (
-    <SafeAreaView className="flex-1 bg-bg">
+    <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
       <View className="flex-1 items-center justify-center gap-6 px-5">
         <View
           className="size-24 items-center justify-center rounded-full bg-accent"
@@ -177,7 +178,7 @@ export function DoneScreen({
           {subtitle && <Text className="font-sans text-[15px] text-text3">{subtitle}</Text>}
         </View>
       </View>
-      <View className="px-5 pb-10">{bottom}</View>
+      <View className="px-5">{bottom}</View>
     </SafeAreaView>
   );
 }

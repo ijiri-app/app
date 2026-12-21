@@ -9,7 +9,7 @@ import type { FeedPost } from '@/data/mock';
 export function GridCard({
   href,
   image,
-  imageHeight = 176,
+  imageHeight = 181,
   title,
   meta,
 }: {

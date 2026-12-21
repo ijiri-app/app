@@ -37,7 +37,7 @@ export function PhotoStrip({
   onSelect: (i: number) => void;
 }) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2.5 px-5">
+    <ScrollView horizontal className="w-full grow-0" showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2.5 px-5">
       {uris.map((uri, i) => (
         <Pressable key={uri + i} onPress={() => onSelect(i)}>
           <Image

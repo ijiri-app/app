@@ -24,6 +24,7 @@ export function TextField({ label, right, password, helper, onFocus, onBlur, ...
           focused ? 'border-2 border-accent bg-accentBody' : 'border border-lineStrong bg-surface2'
         }`}>
         <TextInput
+          keyboardAppearance="dark"
           {...rest}
           secureTextEntry={password && !visible}
           placeholderTextColor="#969CA8"
@@ -35,7 +36,7 @@ export function TextField({ label, right, password, helper, onFocus, onBlur, ...
             setFocused(false);
             onBlur?.(e);
           }}
-          className={`h-full flex-1 p-0 font-sans-medium text-lg ${focused ? 'text-onAccent' : 'text-textBody'}`}
+          className={`h-full flex-1 p-0 font-sans-medium text-[18px] ${focused ? 'text-onAccent' : 'text-textBody'}`}
         />
         {right}
         {password && (

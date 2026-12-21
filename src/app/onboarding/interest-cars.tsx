@@ -45,7 +45,7 @@ export default function OnboardingInterestCars() {
   const goFeed = () => router.replace('/feed');
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
+    <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 bg-bg pb-10">
       <View className="px-5 pt-2">
         <BackButton />
       </View>
@@ -64,11 +64,12 @@ export default function OnboardingInterestCars() {
                 <Image source={require('@/assets/icons/search.svg')} style={{ width: 20, height: 20 }} />
               </View>
               <TextInput
+                keyboardAppearance="dark"
                 value={query}
                 onChangeText={setQuery}
                 placeholder="차종 이름으로 찾기"
                 placeholderTextColor="#969CA8"
-                className="flex-1 p-0 font-sans-medium text-lg text-text1"
+                className="flex-1 p-0 font-sans-medium text-[18px] text-text1"
               />
             </View>
           </View>
@@ -111,7 +112,7 @@ export default function OnboardingInterestCars() {
         </View>
       </ScrollView>
 
-      <View className="items-center gap-6 px-5 pb-10 pt-2">
+      <View className="items-center gap-6 px-5 pt-2">
         <Cta
           enabled={selected.size > 0}
           label={selected.size > 0 ? `${selected.size}대 구경하러 가기` : '차종을 골라주세요'}

@@ -16,11 +16,11 @@ export default function Login() {
   return (
     <View className="flex-1 bg-bg">
       <LandingGlow variant="login" />
-      <SafeAreaView className="flex-1 justify-end px-5 pb-10">
-        <View className="w-[279px] gap-6">
-          <Text className="font-logo text-2xl leading-6 text-text1">IJIRI</Text>
+      <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 justify-end px-5 pb-10">
+        <View className="gap-6">
+          <Text className="-my-1 font-logo text-2xl leading-8 text-text1">IJIRI</Text>
           <View className="gap-4">
-            <Text className="font-sans text-[36px] leading-[40px] text-text1">
+            <Text className="font-sans text-[36px] leading-[36px] text-text1">
               {last ? '다시 오셨네요\n담아 둔 부품이 기다려요' : '마음에 드는 부품,\n로그인하고 모아 두세요'}
             </Text>
             <Text className="font-sans text-[15px] text-text2">이지리 | 즐거운 카라이프를 공유하다</Text>

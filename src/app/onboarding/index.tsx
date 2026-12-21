@@ -9,11 +9,11 @@ export default function OnboardingLanding() {
   return (
     <View className="flex-1 bg-bg">
       <LandingGlow />
-      <SafeAreaView className="flex-1 justify-end px-5 pb-10">
-        <View className="w-[279px] gap-6">
-          <Text className="font-logo text-2xl leading-6 text-text1">IJIRI</Text>
+      <SafeAreaView edges={{ top: 'additive', bottom: 'maximum' }} className="flex-1 justify-end px-5 pb-10">
+        <View className="gap-6">
+          <Text className="-my-1 font-logo text-2xl leading-8 text-text1">IJIRI</Text>
           <View className="gap-4">
-            <Text className="font-sans text-[36px] leading-[40px] text-text1">
+            <Text className="font-sans text-[36px] leading-[36px] text-text1">
               등업 없이 바로 보는{'\n'}튜닝 레퍼런스 <Text className="text-accent">이지리</Text>
             </Text>
             <Text className="font-sans text-[15px] text-text2">

@@ -33,6 +33,7 @@ export default function Search() {
             <Image source={require('@/assets/icons/search.svg')} style={{ width: 20, height: 20 }} />
           </View>
           <TextInput
+            keyboardAppearance="dark"
             value={input}
             onChangeText={(t) => {
               setInput(t);
@@ -42,7 +43,7 @@ export default function Search() {
             placeholder="검색"
             placeholderTextColor="#969CA8"
             returnKeyType="search"
-            className="flex-1 p-0 font-sans-medium text-lg text-text1"
+            className="flex-1 p-0 font-sans-medium text-[18px] text-text1"
           />
         </View>
       </View>
